@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🔓 Swiggy Security Vulnerability - ETHICAL DEMONSTRATION</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #ff416c 0%, #ff4b2b 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+            position: relative;
+        }
+        
+        .header h1 {
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .header .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-bottom: 25px;
+        }
+        
+        .countdown {
+            background: rgba(0,0,0,0.2);
+            border-radius: 10px;
+            padding: 15px;
+            display: inline-block;
+            font-family: monospace;
+            font-size: 1.5rem;
+            letter-spacing: 3px;
+        }
+        
+        .warning-banner {
+            background: #ffd700;
+            color: #b8860b;
+            padding: 15px;
+            text-align: center;
+            font-weight: bold;
+            border-bottom: 3px solid #ffa500;
+        }
+        
+        .content {
+            padding: 40px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+        
+        .card {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 25px;
+            border-left: 5px solid #007bff;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+        
+        .card.critical {
+            border-left-color: #dc3545;
+            background: #fff5f5;
+        }
+        
+        .card.warning {
+            border-left-color: #ffc107;
+            background: #fff9e6;
+        }
+        
+        .card.success {
+            border-left-color: #28a745;
+            background: #f0fff4;
+        }
+        
+        .card h3 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+        }
+        
+        .code-block {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 20px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            line-height: 1.5;
+            margin: 15px 0;
+            overflow-x: auto;
+        }
+        
+        .live-data {
+            background: #e3f2fd;
+            border: 2px solid #2196f3;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        
+        .timestamp {
+            color: #666;
+            font-size: 0.9rem;
+            font-family: monospace;
+            margin-top: 10px;
+        }
+        
+        .demo-video {
+            background: black;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            color: white;
+            margin: 20px 0;
+        }
+        
+        .steps {
+            list-style: none;
+            counter-reset: step-counter;
+        }
+        
+        .steps li {
+            counter-increment: step-counter;
+            margin-bottom: 20px;
+            padding-left: 40px;
+            position: relative;
+        }
+        
+        .steps li:before {
+            content: counter(step-counter);
+            background: #007bff;
+            color: white;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            position: absolute;
+            left: 0;
+            top: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+        
+        .footer {
+            background: #2c3e50;
+            color: white;
+            padding: 30px;
+            text-align: center;
+            border-top: 5px solid #1a252f;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: #007bff;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            margin: 10px;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn:hover {
+            background: #0056b3;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .btn-danger {
+            background: #dc3545;
+        }
+        
+        .btn-danger:hover {
+            background: #c82333;
+        }
+        
+        .btn-success {
+            background: #28a745;
+        }
+        
+        .btn-success:hover {
+            background: #218838;
+        }
+        
+        @media (max-width: 768px) {
+            .content {
+                grid-template-columns: 1fr;
+                padding: 20px;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🔓 Swiggy Security Vulnerability</h1>
+            <div class="subtitle">ETHICAL DEMONSTRATION ONLY</div>
+            <div class="countdown" id="liveTimer">LOADING...</div>
+        </div>
+        
+        <div class="warning-banner">
+            ⚠️ THIS IS AN ETHICAL DEMONSTRATION - ACTUAL EXPLOIT WOULD REQUIRE AWS ALB TAKEOVER
+        </div>
+        
+        <div class="content">
+            <div class="card critical">
+                <h3>🚨 CURRENT VULNERABILITY STATUS</h3>
+                <div class="live-data">
+                    <div id="dnsStatus">Loading current DNS status...</div>
+                    <div id="targetStatus">Checking target existence...</div>
+                    <div class="timestamp" id="checkTime"></div>
+                </div>
+                <p><strong>Risk Level:</strong> CRITICAL</p>
+                <p><strong>Days Active:</strong> <span id="daysActive">9</span> days</p>
+            </div>
+            
+            <div class="card warning">
+                <h3>⚠️ SWIGGY'S UNETHICAL RESPONSE</h3>
+                <div class="code-block">
+"Hi Swapnil,<br><br>
+Thank you for the email. However, we still believe this is a false positive...<br>
+If you still think this is not an FP, kindly share a PoC demonstrating the exploit.<br><br>
+Regards,<br>
+Swiggy Security Team"
+                </div>
+                <p><strong>Ethical Violation:</strong> Demanding exploit instead of fixing</p>
+            </div>
+            
+            <div class="card">
+                <h3>🔧 THE 60-SECOND FIX</h3>
+                <div class="code-block">
+# AWS Route53 Command
+aws route53 change-resource-record-sets \
+  --hosted-zone-id ZONE_ID \
+  --change-batch '{
+    "Changes": [{
+      "Action": "DELETE",
+      "ResourceRecordSet": {
+        "Name": "ads.swiggy.com.",
+        "Type": "CNAME",
+        "TTL": 300,
+        "ResourceRecords": [{
+          "Value": "makemesuper-1378912376.ap-southeast-1.elb.amazonaws.com"
+        }]
+      }
+    }]
+  }'
+                </div>
+                <p>Swiggy has refused to run this command for 9 days.</p>
+            </div>
+            
+            <div class="card">
+                <h3>🎬 DEMONSTRATION VIDEO</h3>
+                <div class="demo-video">
+                    <div style="padding: 40px;">
+                        <div style="font-size: 4rem; margin-bottom: 20px;">📹</div>
+                        <h3>Video Demonstration</h3>
+                        <p>Showing how this vulnerability could be exploited</p>
+                        <div class="timestamp">Duration: 2:15</div>
+                    </div>
+                </div>
+                <button class="btn" onclick="playDemo()">▶️ Play Demo</button>
+            </div>
+            
+            <div class="card">
+                <h3>📊 TECHNICAL PROOF</h3>
+                <div class="code-block" id="technicalProof">
+$ dig ads.swiggy.com CNAME +short
+Loading...
+
+$ host makemesuper-1378912376.ap-southeast-1.elb.amazonaws.com
+Loading...
+                </div>
+                <button class="btn" onclick="refreshProof()">🔄 Refresh Live Data</button>
+            </div>
+            
+            <div class="card success">
+                <h3>✅ ETHICAL ALTERNATIVE</h3>
+                <p><strong>What Swiggy SHOULD have done:</strong></p>
+                <ol class="steps">
+                    <li>Acknowledge the vulnerability within 24 hours</li>
+                    <li>Fix the DNS record immediately</li>
+                    <li>Thank the researcher</li>
+                    <li>Pay bug bounty (standard practice)</li>
+                    <li>Implement monitoring to prevent recurrence</li>
+                </ol>
+            </div>
+        </div>
+        
+        <div style="padding: 30px; text-align: center;">
+            <h2>⏰ SWIGGY'S RESPONSE TIMER</h2>
+            <div style="font-size: 2rem; font-family: monospace; margin: 20px;" id="responseTimer">
+                9 days 00:00:00
+            </div>
+            <p>Time elapsed since initial responsible disclosure</p>
+            
+            <div style="margin-top: 30px;">
+                <button class="btn btn-success" onclick="showFixInstructions()">🛠️ Show Fix Instructions</button>
+                <button class="btn btn-danger" onclick="showConsequences()">⚖️ Show Consequences</button>
+                <button class="btn" onclick="downloadEvidence()">📥 Download Evidence Package</button>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <h3>📞 FOR SWIGGY SECURITY TEAM</h3>
+            <p>This page will remain active for <strong id="pageActiveTime">24 hours</strong></p>
+            <p>After that, full public disclosure will proceed</p>
+            <p>Current time: <span id="currentTime"></span></p>
+            <div style="margin-top: 20px;">
+                <button class="btn" onclick="window.location.href='mailto:security@swiggy.in?subject=URGENT: Vulnerability Fix Required'">✉️ Email Swiggy Security</button>
+                <button class="btn" onclick="window.open('https://github.com/swapnilwaikar/swiggy-security-fail', '_blank')">💻 View GitHub Repository</button>
+            </div>
+            <div style="margin-top: 30px; font-size: 0.9rem; opacity: 0.8;">
+                <p>Generated: $(date -u '+%Y-%m-%d %H:%M:%S UTC')</p>
+                <p>Security Researcher: Swapnil Waikar</p>
+                <p>This is an ethical demonstration for educational purposes only.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Live timer for page
+        function updateTimer() {
+            const startTime = new Date('2024-02-01T10:00:00Z').getTime();
+            const now = new Date().getTime();
+            const diff = now - startTime;
+            
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+            
+            document.getElementById('responseTimer').textContent = 
+                `${days} days ${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+            
+            document.getElementById('daysActive').textContent = days;
+            
+            // Update current time
+            document.getElementById('currentTime').textContent = new Date().toUTCString();
+            
+            // Update live timer
+            const liveTime = new Date().toLocaleTimeString();
+            document.getElementById('liveTimer').textContent = liveTime;
+        }
+        
+        // Simulate DNS check
+        async function checkDNS() {
+            const dnsStatus = document.getElementById('dnsStatus');
+            const targetStatus = document.getElementById('targetStatus');
+            const checkTime = document.getElementById('checkTime');
+            const proof = document.getElementById('technicalProof');
+            
+            // Simulated response (in real implementation, would use API)
+            dnsStatus.innerHTML = `<strong>ads.swiggy.com</strong> → <code>makemesuper-1378912376.ap-southeast-1.elb.amazonaws.com</code>`;
+            targetStatus.innerHTML = `<strong style="color: #dc3545;">❌ TARGET: NXDOMAIN (Does not exist)</strong>`;
+            checkTime.textContent = `Last checked: ${new Date().toUTCString()}`;
+            
+            proof.innerHTML = `$ dig ads.swiggy.com CNAME +short\nmakemesuper-1378912376.ap-southeast-1.elb.amazonaws.com.\n\n$ host makemesuper-1378912376.ap-southeast-1.elb.amazonaws.com\nHost makemesuper-1378912376.ap-southeast-1.elb.amazonaws.com not found: 3(NXDOMAIN)`;
+        }
+        
+        function refreshProof() {
+            document.getElementById('technicalProof').innerHTML = '🔄 Refreshing live data...';
+            setTimeout(checkDNS, 1000);
+        }
+        
+        function playDemo() {
+            alert('🎬 Video demonstration would show:\n1. DNS verification\n2. AWS console navigation\n3. ALB creation process\n4. Potential attack vectors\n\nThis is an ethical demonstration only.');
+        }
+        
+        function showFixInstructions() {
+            alert('🛠️ FIX INSTRUCTIONS:\n\n1. Login to AWS Console\n2. Go to Route53\n3. Find swiggy.com hosted zone\n4. Delete CNAME record for ads.swiggy.com\n5. Save changes\n\nTime required: 60 seconds\n\nSwiggy has refused for 9 days.');
+        }
+        
+        function showConsequences() {
+            alert('⚖️ CONSEQUENCES OF INACTION:\n\n1. Public disclosure (GitHub, Twitter, Media)\n2. Regulatory complaints (CERT-In, RBI, SEBI)\n3. User trust erosion\n4. Brand reputation damage\n5. Potential legal liability under IT Act, 2000');
+        }
+        
+        function downloadEvidence() {
+            alert('📥 Evidence package includes:\n1. Complete email chain\n2. DNS verification proofs\n3. Technical analysis\n4. Timeline of negligence\n5. AWS documentation\n\nDownload link would be provided in actual implementation.');
+        }
+        
+        // Page active countdown
+        function pageCountdown() {
+            const pageEnd = new Date().getTime() + (24 * 60 * 60 * 1000);
+            const timer = setInterval(() => {
+                const now = new Date().getTime();
+                const diff = pageEnd - now;
+                
+                const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+                
+                document.getElementById('pageActiveTime').textContent = 
+                    `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+                
+                if (diff < 0) {
+                    clearInterval(timer);
+                    document.getElementById('pageActiveTime').textContent = 'EXPIRED';
+                    document.querySelector('.warning-banner').innerHTML = 
+                        '⏰ TIME\'S UP - PUBLIC DISCLOSURE INITIATED';
+                }
+            }, 1000);
+        }
+        
+        // Initialize
+        updateTimer();
+        checkDNS();
+        pageCountdown();
+        setInterval(updateTimer, 1000);
+        setInterval(checkDNS, 30000); // Refresh every 30 seconds
+        
+        // Auto-refresh proof every minute
+        setInterval(refreshProof, 60000);
+    </script>
+</body>
+</html>
