@@ -1,0 +1,41 @@
+#!/bin/bash
+echo "🚀 DEPLOYING DEMONSTRATION TO MULTIPLE PLATFORMS"
+echo "----------------------------------------------"
+
+echo "1. GitHub Pages:"
+echo "   git init"
+echo "   git add ethical_demo.html"
+echo "   git commit -m 'Swiggy security vulnerability demo'"
+echo "   git branch -M main"
+echo "   git remote add origin https://github.com/yourusername/swiggy-demo.git"
+echo "   git push -u origin main"
+echo "   Enable GitHub Pages in settings"
+echo ""
+
+echo "2. Netlify:"
+echo "   npm install netlify-cli -g"
+echo "   netlify deploy --dir . --prod"
+echo ""
+
+echo "3. Vercel:"
+echo "   npm i -g vercel"
+echo "   vercel --prod"
+echo ""
+
+echo "4. Render:"
+echo "   Create new Web Service at render.com"
+echo "   Upload ethical_demo.html"
+echo "   Set as static site"
+echo ""
+
+echo "5. Cloudflare Pages:"
+echo "   Upload to Cloudflare Pages"
+echo "   Set build command: echo 'Static site'"
+echo "   Set output directory: ."
+echo ""
+
+echo "🔗 PUBLIC URLS WILL BE:"
+echo "- https://swiggy-security-demo.netlify.app"
+echo "- https://swiggy-demo.vercel.app"
+echo "- https://swiggy-demo.onrender.com"
+echo "- https://yourusername.github.io/swiggy-demo"

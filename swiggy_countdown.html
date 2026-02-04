@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>⏰ Swiggy Security - 24 Hour Countdown</title>
+    <meta http-equiv="refresh" content="60">
+    <style>
+        body {
+            font-family: monospace;
+            background: black;
+            color: #00ff00;
+            text-align: center;
+            padding: 100px;
+        }
+        .countdown {
+            font-size: 4rem;
+            margin: 30px;
+            color: #ff0000;
+        }
+        .status {
+            font-size: 1.5rem;
+            margin: 20px;
+        }
+        .timestamp {
+            color: #666;
+            margin-top: 50px;
+        }
+    </style>
+</head>
+<body>
+    <h1>🔓 SWIGGY SECURITY VULNERABILITY</h1>
+    <div class="status">Time remaining to fix ads.swiggy.com</div>
+    <div class="countdown" id="countdown">24:00:00</div>
+    <div class="status">
+        Current DNS: <span id="dns">makemesuper-1378912376.ap-southeast-1.elb.amazonaws.com</span>
+    </div>
+    <div class="status" id="vulnStatus">Status: 🔴 VULNERABLE</div>
+    <div class="timestamp">
+        Last check: <span id="lastCheck">$(date -u '+%Y-%m-%d %H:%M:%S UTC')</span>
+    </div>
+    
+    <script>
+        const endTime = new Date().getTime() + (24 * 60 * 60 * 1000);
+        
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const diff = endTime - now;
+            
+            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+            
+            document.getElementById('countdown').textContent = 
+                `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+            
+            document.getElementById('lastCheck').textContent = new Date().toUTCString();
+            
+            if (diff < 0) {
+                document.getElementById('countdown').textContent = 'EXPIRED';
+                document.getElementById('vulnStatus').innerHTML = 
+                    '⏰ TIME\'S UP - PUBLIC DISCLOSURE INITIATED';
+            }
+        }
+        
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+    </script>
+</body>
+</html>
